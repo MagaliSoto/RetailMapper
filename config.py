@@ -1,5 +1,6 @@
 INPUT_FOLDER = "input_images"
 OUTPUT_FOLDER = "output"
+OUTPUT_FOLDER_PRODUCT = "output_products"
 SHELF_MODEL_PATH = "models/shelf-model.pt"
 PRODUCT_MODEL_PATH = "models/product-model.pt"
 CONF_THRESHOLD = 0.4

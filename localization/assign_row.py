@@ -2,7 +2,7 @@
 
 def assign_rows(products, shelves, debug=False):
     """
-    Assign each product to the shelf row directly above its vertical center.
+    Assign each product to the shelf row directly below it.
     Rows are numbered from bottom (1) to top (N).
 
     Parameters
@@ -12,7 +12,7 @@ def assign_rows(products, shelves, debug=False):
     shelves : list[dict]
         List of shelf detections with 'bbox'.
     debug : bool
-        If True, prints detailed info about the row assignment process.
+        If True, prints detailed information about the row assignment process.
 
     Returns
     -------
@@ -33,14 +33,23 @@ def assign_rows(products, shelves, debug=False):
         center_y = (y1 + y2) / 2
         row_assigned = None
 
-        # Find the first shelf whose bottom is above the product center
+        # Find the shelf directly below the product
         for i, shelf in enumerate(shelves_sorted):
-            shelf_bottom = shelf["bbox"][3]
-            if center_y > shelf_bottom:
-                row_assigned = i + 1  # Row numbering starts at 1 (bottom shelf)
+            shelf_top = shelf["bbox"][1]  # top Y of the shelf
+            shelf_bottom = shelf["bbox"][3]  # bottom Y of the shelf
+            if shelf_bottom >= center_y >= shelf_top:
+                # Product is within the shelf → assign corresponding row
+                row_assigned = i + 1
+                break
+            elif center_y < shelf_top:
+                # Product is above this shelf, keep looking higher
+                continue
+            elif center_y > shelf_bottom:
+                # Product is above this shelf → this is the row below
+                row_assigned = i + 1
                 break
 
-        # If no shelf found above → assign to the top row
+        # If the product is above the highest shelf
         if row_assigned is None:
             row_assigned = len(shelves_sorted)
 

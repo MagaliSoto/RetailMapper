@@ -22,3 +22,14 @@ def save_image(image, filename, output_folder):
     os.makedirs(output_folder, exist_ok=True)
     out_path = os.path.join(output_folder, filename)
     cv2.imwrite(out_path, image)
+
+def save_image_product(image, bbox, id_product, output_folder):
+    """
+    Save an image of a product to the output folder, creating it if necessary.
+    """
+    x, y, w, h = bbox
+    cropped = image[y:y+h, x:x+w]
+    filename = f"product_{id_product}.jpg"
+    os.makedirs(output_folder, exist_ok=True)
+    out_path = os.path.join(output_folder, filename)
+    cv2.imwrite(out_path, cropped)

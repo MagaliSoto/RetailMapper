@@ -2,9 +2,10 @@
 from ultralytics import YOLO
 
 class ProductDetector:
-    def __init__(self, model_path, conf_threshold=0.4):
+    def __init__(self, shelf, model_path, conf_threshold=0.4):
         self.model = YOLO(model_path)
         self.conf_threshold = conf_threshold
+        self.shelf = shelf
 
     def detect(self, frame):
         results = self.model(frame)
@@ -23,7 +24,8 @@ class ProductDetector:
             detections.append({
                 "bbox": (x1, y1, x2, y2),
                 "conf": conf,
-                "label": label
+                "label": label,
+                "shelf": self.shelf
             })
 
         return detections

@@ -1,4 +1,6 @@
 import cv2
+from config import *
+from utils.io_utils import save_image_product
 
 def draw_shelves(frame, shelves, color=(255, 0, 0)):
     """
@@ -9,8 +11,9 @@ def draw_shelves(frame, shelves, color=(255, 0, 0)):
         x1, y1, x2, y2 = map(int, s["bbox"])
         label = s.get("label", "shelf")
         conf = s.get("conf", 0)
+        shelf_id = s.get("id", None)
         cv2.line(frame, (x1, y2), (x2, y2), color, 2)
-        cv2.putText(frame, f"{label} {conf:.2f}",
+        cv2.putText(frame, f"{label} {conf:.2f} | ID {shelf_id}",
                     (x1, y2 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     return frame
 
@@ -34,6 +37,9 @@ def draw_products(frame, products, color=(0, 255, 0)):
             text = f"ID {obj_id} | {label} {conf:.2f}"
         else:
             text = f"{label} {conf:.2f}"
+
+        # Save the product image
+        save_image_product(frame, (x1, y1, x2 - x1, y2 - y1), obj_id, OUTPUT_FOLDER_PRODUCT)
 
         # Put text above the box
         cv2.putText(frame, text, (x1, y1 - 10),

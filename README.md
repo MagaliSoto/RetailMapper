@@ -56,6 +56,55 @@ Models are automatically downloaded from the Hugging Face repository:
 
 [MagaliSoto/RetailMapper](https://huggingface.co/MagaliSoto/RetailMapper)
 
+Here’s the updated **README** section in English, integrating the `api.py` module and its role clearly:
+
+---
+
+### **Run the pipeline**
+
+```bash
+python main.py
+```
+
+Outputs (JSON and annotated images) are written to the folder specified by `OUTPUT_FOLDER` in `config.py` (default: `output`).
+
+If you want to change detection thresholds, model paths, or input/output folders, edit `config.py` — the main entry point (`main.py`) reads the configuration from there.
+
+Models are automatically downloaded from the Hugging Face repository:
+
+👉 [MagaliSoto/RetailMapper](https://huggingface.co/MagaliSoto/RetailMapper)
+
+---
+
+### **API usage**
+
+In addition to the command-line pipeline (`main.py`), the project also provides a REST API (`api.py`) built with **FastAPI**.
+
+This API exposes the same end-to-end pipeline — including shelf detection, product detection, and planogram comparison — via HTTP endpoints.
+
+#### **Run the API server**
+
+```bash
+python api.py
+```
+
+The API will start at:
+
+```
+http://0.0.0.0:8001
+```
+
+#### **Endpoints**
+
+* **`GET /`** → Returns a health message confirming the API is running.
+* **`POST /process`** → Accepts a planogram file name and one or more uploaded images, then runs the full pipeline:
+
+  * Loads or converts the planogram (`.xlsx` or `.json`).
+  * Downloads and loads YOLO-based detection models for shelves and products.
+  * Runs detection, assigns rows/columns/subrows, and compares with the planogram.
+  * Saves JSON outputs and annotated images.
+  * Returns a structured JSON response with detection results.
+
 ## Configuration
 
 Main configuration values (defaults are shown):
@@ -117,6 +166,40 @@ Key files:
 - `hf_utils.py` — safely downloads models from Hugging Face.
 - `config.py` — central configuration used by `main.py`.
 - `utils/json_utils.py` — helper that writes product lists to a JSON file.
+
+## Tests
+
+Unit and integration tests ensure the stability of the detection pipeline and API.
+They cover the following areas:
+
+* Shelf and product detection consistency
+* JSON output structure validation
+* Planogram loading and comparison
+* API `/process` endpoint response integrity
+
+To run all tests:
+
+```bash
+pytest tests/ -v
+```
+
+Or, to run a specific test module:
+
+```bash
+pytest tests/test_product_detection.py -v
+```
+
+Before running, ensure you have installed the development dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+The test suite assumes:
+
+* Default configuration values from `config.py`.
+* Example images available in `input_images/` or mock test images within `tests/data/`.
+* Network access (for model download via Hugging Face) unless cached locally.
 
 ## Examples
 

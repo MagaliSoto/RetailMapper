@@ -47,6 +47,8 @@ models/*.pt
 # Input / output folders
 input_images/
 output/
+images_cache/
+
 
 # Logs and debug files
 *.log

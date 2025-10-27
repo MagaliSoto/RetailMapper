@@ -1,3 +1,26 @@
-opencv-python
-ultralytics
-huggingface_hub
+# Core computer vision
+opencv-python==4.10.0.84
+pillow==11.0.0
+requests==2.32.3
+
+# Deep learning stack
+torch==2.4.1
+torchvision==0.19.1
+torchaudio==2.4.1
+
+# YOLO and model management
+ultralytics==8.3.24
+huggingface_hub==0.25.2
+
+# Excel / data handling
+openpyxl==3.1.5
+pandas==2.2.3
+
+# CLIP (official repo from OpenAI)
+git+https://github.com/openai/CLIP.git@main
+git+https://github.com/serpapi/google-search-results-python.git
+
+pytesseract==0.3.13
+tesseract-ocr
+python-multipart==0.0.20
+pytest==8.4.2
